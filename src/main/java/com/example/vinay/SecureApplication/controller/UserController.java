@@ -1,11 +1,11 @@
 package com.example.vinay.SecureApplication.controller;
 
+import com.example.vinay.SecureApplication.dto.UserRequest;
+import com.example.vinay.SecureApplication.dto.UserResponse;
 import com.example.vinay.SecureApplication.model.Users;
 import com.example.vinay.SecureApplication.service.UserService;
 import lombok.AllArgsConstructor;
-import org.apache.catalina.User;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,11 +23,20 @@ public class UserController {
         return "Hello World";
     }
 
+//    @PostMapping("/signup")
+//    public ResponseEntity<Users> signup(@RequestBody Users users){
+//       return new ResponseEntity<>(service.signUpUser(users), HttpStatus.OK);
+//    }
+
     @PostMapping("/signup")
-    public ResponseEntity<Users> signup(@RequestBody Users users){
-       return new ResponseEntity<>(service.signUpUser(users), HttpStatus.OK);
+    public ResponseEntity<UserResponse> signup(@RequestBody UserRequest userRequest){
+        return new ResponseEntity<>(service.signUpUser(userRequest), HttpStatus.OK);
     }
 
+    @GetMapping("/allUsers")
+    public List<UserResponse> getAllUsers(){
+        return service.getAllUser();
+    }
 
     @PostMapping("/login")
     public ResponseEntity<String> checkUserAuth(@RequestBody Users users){
