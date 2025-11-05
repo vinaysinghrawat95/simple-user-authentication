@@ -1,10 +1,13 @@
 package com.example.vinay.SecureApplication.service;
 
+import com.example.vinay.SecureApplication.dto.UserLoginRequest;
 import com.example.vinay.SecureApplication.dto.UserRequest;
 import com.example.vinay.SecureApplication.dto.UserResponse;
 import com.example.vinay.SecureApplication.model.Users;
 import com.example.vinay.SecureApplication.repository.UserRepo;
 import lombok.AllArgsConstructor;
+import org.apache.catalina.User;
+import org.apache.tomcat.util.net.jsse.JSSEUtil;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -16,14 +19,7 @@ public class UserService {
 
     private final UserRepo repo;
 
-//    public Users signUpUser(Users users) {
-//        System.out.println("username : " + users.getUsername());
-//        System.out.println("password : " + users.getPassword());
-//        System.out.println("password : " + users.isActive());
-//        return repo.save(users);
-//    }
-
-    public UserResponse signUpUser(UserRequest userRequest){
+    public UserResponse signupUser(UserRequest userRequest){
         Users users = new Users();
         users.setEmail(userRequest.getEmail());
         users.setUsername(userRequest.getUsername());
@@ -36,7 +32,6 @@ public class UserService {
         response.setId(savedUser.getId());
         response.setEmail(savedUser.getEmail());
         response.setUsername(savedUser.getUsername());
-        response.setActive(savedUser.isActive());
 
         return response;
     }
@@ -54,11 +49,23 @@ public class UserService {
                 response.setId(user.getId());
                 response.setEmail(user.getEmail());
                 response.setUsername(user.getUsername());
-                response.setActive(user.isActive());
 
                 userResponse.add(response);
         }
             return userResponse;
+    }
+
+    public String loginUser(UserLoginRequest userLoginRequest){
+        Users users = repo.findByUsername(userLoginRequest.getUsername());
+        if(users != null && users.getPassword().equals(userLoginRequest.getPassword())){
+            return "Access Granted";
+        }else{
+            return "Access Denied";
+        }
+
+
+
+
     }
 
 

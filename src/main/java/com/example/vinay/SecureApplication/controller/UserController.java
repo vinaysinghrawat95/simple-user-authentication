@@ -1,5 +1,6 @@
 package com.example.vinay.SecureApplication.controller;
 
+import com.example.vinay.SecureApplication.dto.UserLoginRequest;
 import com.example.vinay.SecureApplication.dto.UserRequest;
 import com.example.vinay.SecureApplication.dto.UserResponse;
 import com.example.vinay.SecureApplication.model.Users;
@@ -23,14 +24,9 @@ public class UserController {
         return "Hello World";
     }
 
-//    @PostMapping("/signup")
-//    public ResponseEntity<Users> signup(@RequestBody Users users){
-//       return new ResponseEntity<>(service.signUpUser(users), HttpStatus.OK);
-//    }
-
     @PostMapping("/signup")
     public ResponseEntity<UserResponse> signup(@RequestBody UserRequest userRequest){
-        return new ResponseEntity<>(service.signUpUser(userRequest), HttpStatus.OK);
+        return new ResponseEntity<>(service.signupUser(userRequest), HttpStatus.OK);
     }
 
     @GetMapping("/allUsers")
@@ -38,16 +34,11 @@ public class UserController {
         return service.getAllUser();
     }
 
-    @PostMapping("/login")
-    public ResponseEntity<String> checkUserAuth(@RequestBody Users users){
-         Users users1 = service.loginUser(users);
-         if(users1 != null && users1.getPassword().equals(users.getPassword())){
-             return new ResponseEntity<>("Access Granted", HttpStatus.ACCEPTED);
-         }else{
-             return new ResponseEntity<>("Access Denied", HttpStatus.UNAUTHORIZED);
-         }
-    }
 
+    @PostMapping("/login")
+    public String checkUserAuth(@RequestBody UserLoginRequest userLoginRequest){
+        return service.loginUser(userLoginRequest);
+         }
 
 
 }
